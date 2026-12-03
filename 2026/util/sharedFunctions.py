@@ -22,6 +22,20 @@ def fileAsStringArray(rootDirectory, file = "i"):
     f = getFile(rootDirectory, file)
     return f.readlines()
 
+def fileAsGrid(rootDirectory, file = "i"):
+    """Returns dict grid, int width, int height"""
+    grid = {}
+    fileSA = fileAsStringArray(rootDirectory, file)
+
+    width = len(fileSA[0].replace("\n",""))
+    height = len(fileSA)
+
+    for y in range(height):
+        for x in range(width):
+            grid[x,y] = fileSA[y][x]
+    
+    return grid, width, height
+
 
 '''Coordinate Movement'''
 def moveCoordinate(startingCoordinate, moveDir):
@@ -43,5 +57,24 @@ def moveCoordinate(startingCoordinate, moveDir):
         raise Exception(f"Invalid Move Direction: '{moveDir}'.  Allowed values are '^', '>', 'v', '<'")
     return newDir
 
+def validCoordinate(coordinate, gridWidth, gridHeight):
+
+    if coordinate[0] < 0:
+        return False
+    elif coordinate[0] >= gridWidth:
+        return False
+    if coordinate[1] < 0:
+        return False
+    elif coordinate[1] >= gridHeight:
+        return False
+    
+    return True
 
 
+'''Print Functions'''
+def printGrid(grid, gridWidth, gridHeight):
+    for y in range(gridHeight):
+        rowToPrint = ""
+        for x in range(gridWidth):
+            rowToPrint += grid[x, y]
+        print(rowToPrint)
