@@ -93,6 +93,7 @@ def main():
 
     stopHere = 0
 
+
     maxArea = 0
     count = 0
     for r1 in redCoordinates:
@@ -118,51 +119,57 @@ def withinBorders(r1, r2):
     # a -> b (check above)
     p = a
     while p != b:
-        if pointHitsBorder(p, "^") == False:
+        if pointHitsBorder(p, "^", getRemainingBorders(p[1], HorizontalBorders_Y, "v")) == False:
             return False
         p = shr.moveCoordinate(p, ">")
 
     # b -> c (check right)
     p = b
     while p != c:
-        if pointHitsBorder(p, ">") == False:
+        if pointHitsBorder(p, ">", getRemainingBorders(p[0], VerticalBorders_X, ">")) == False:
             return False
         p = shr.moveCoordinate(p, "v")
 
     # d -> c (check down)
     p = d
     while p != c:
-        if pointHitsBorder(p, "v") == False:
+        if pointHitsBorder(p, "v", getRemainingBorders(p[1], HorizontalBorders_Y, "^")) == False:
             return False
         p = shr.moveCoordinate(p, ">")
 
     # a -> d (check left)
     p = a
     while p != d:
-        if pointHitsBorder(p, "<") == False:
+        if pointHitsBorder(p, "<", getRemainingBorders(p[0], VerticalBorders_X, "<")) == False:
             return False
         p = shr.moveCoordinate(p, "v")
 
     return True
 
 
-def pointHitsBorder(p, dir, list):
+def pointHitsBorder(p, dir, list_values):
 
     if (p, dir) in PB:
         return True
 
     # if shr.validCoordinate(p, 100000, 100000) == False: # TODO Change to check array size
-    if len(list) == 0:
+    if len(list_values) == 0:
         return False
-    elif dir in ["^", "v"] and p[1] in HorizontalBorders and p[0] >= HorizontalBorders[p[1]][0] and p[0] <= HorizontalBorders[p[1]][1]:
+    # elif dir in ["^", "v"] and p[1] in HorizontalBorders and p[0] >= HorizontalBorders[p[1]][0] and p[0] <= HorizontalBorders[p[1]][1]:
+    #     PB.add((p, dir))
+    #     return True
+    # elif dir in ["<", ">"] and p[0] in VerticalBorders and p[1] >= VerticalBorders[p[0]][0] and p[1] <= VerticalBorders[p[0]][1]:
+    #     PB.add((p, dir))
+    #     return True
+    elif dir in ["^", "v"] and p[0] >= HorizontalBorders[list_values[0]][0] and p[0] <= HorizontalBorders[list_values[0]][1]:
         PB.add((p, dir))
         return True
-    elif dir in ["<", ">"] and p[0] in VerticalBorders and p[1] >= VerticalBorders[p[0]][0] and p[1] <= VerticalBorders[p[0]][1]:
+    elif dir in ["<", ">"] and p[1] >= VerticalBorders[list_values[0]][0] and p[1] <= VerticalBorders[list_values[0]][1]:
         PB.add((p, dir))
         return True
     else:
-        p = shr.moveCoordinate(p, dir)
-        return pointHitsBorder(p, dir)
+        list_values.pop(0)
+        return pointHitsBorder(p, dir, list_values)
     
     
 
@@ -180,14 +187,14 @@ def getCornersCoordinates(r1, r2):
         else:
             return [(r2[0],r1[1]), r1, (r1[0],r2[1]), r2]
 
-def getRemainingBorders(xy_Val, list, high_low):
-    if high_low == ">":
-        list = filter(lambda z: z > xy_Val, list)
-    elif high_low == "<":
-        list = filter(lambda z: z < xy_Val, list)
+def getRemainingBorders(xy_Val, list_values, high_low):
+    if high_low in [">","^"]:
+        newList = list(filter(lambda z: z >= xy_Val, list_values))
+    elif high_low in ["<","v"]:
+        newList = list(filter(lambda z: z <= xy_Val, list_values))
     else:
         raise Exception(f"Invalid high_low value {high_low}")
-    return list
+    return newList
     
 
 # def pointWithinBorders(p, dir):
