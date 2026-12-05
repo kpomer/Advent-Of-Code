@@ -27,6 +27,9 @@ def main():
 
     print(f"Part 1: {instructionCount}")
 
+    combinedBarcode = "".join(fileSA).replace("\n","")
+    print(f"Part 2: {findInstructions(combinedBarcode)}")
+
 def findInstructions(barcode):
     i_length = 1
 
