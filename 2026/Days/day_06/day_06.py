@@ -69,5 +69,8 @@ def main():
     
     print(f"Part 1: {inner.pop()}")
 
+    for i in (1,2,3):
+        print(f"{i} - {id_LinksSet[str(i)]}")
+
 
 main()
